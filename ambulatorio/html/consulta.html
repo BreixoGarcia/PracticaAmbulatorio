@@ -4,8 +4,50 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VistaConsulta</title>
+    <link rel="stylesheet" href="../style/style.css">
 </head>
 <body>
     
+    <div id="contenedorNoEditable">
+        <div id="datosNoEditables">
+            <label>Médico</label> <br>
+            <label>Paciente</label> <br>
+            <label>Fecha</label>
+        </div> <br> <br>
+
+        <div id="contenedorEditable">
+            <label>Sintomatología:</label> <br>
+            <textarea name="sintomas" id="sintomas"></textarea> <br> <br>
+
+            <label>Diagnóstico:</label> <br>
+            <textarea name="diagnostico" id="diagnostico"></textarea> <br> <br>
+
+            <h3>Medicación:</h3>
+            <select name="medicacion" id="medicacion">
+                <option value="">med1</option>
+                <option value="">med2</option>
+                <option value="">med3</option>
+            </select> <br> <br>
+
+            <label>Cantidad:</label> <br>
+            <input type="text"> <br> <br>
+
+            <label>Frecuencia:</label> <br>
+            <input type="text"> <br><br>
+
+            <label>Tomarlo durante:</label> <br>
+            <input type="text"> <br>
+            <input type="checkbox" name="cronico" value="Medicación Crónica" id="cronico">
+            <label for="cronico">Medicación Crónica:</label> <br> <br>
+
+            <button>Añadir Medicación</button>
+
+            <div id="contenedorMedicacionAnadida">
+
+            </div>
+
+        </div>
+    </div>
+
 </body>
 </html>
