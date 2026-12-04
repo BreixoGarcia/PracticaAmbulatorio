@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="style/style.css">
+    <script src="js/index.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <div>
+            <!-- div para poner el logo -->
+        </div>
+        <h1>Centro de Salud Quintanilla del Matojo</h1>
+    </header>
+
+
+    <main>
+        
+        
+        <section id="selectorPerfil">
+            <h2>Seleccione su perfil para acceder</h2>
+            <div >
+                
+                <article id="cardPaciente">
+                    <h3>Acceso Pacientes</h3>
+                    <p>Consulte sus citas, posología y solicite nueva consulta.</p>
+                    <button type="button">Entrar como Paciente</button>
+                </article>
+
+                <!-- Tarjeta Médico -->
+                <article id="cardMedico">
+                    <h3>Acceso Médicos</h3>
+                    <p>Gestione sus consultas diarias y la historia clínica de los pacientes.</p>
+                    <button type="button">Entrar como Médico</button>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Formulario de Inicio de Sesión del paciente (oculto hasta que se pulsa) -->
+        <section id="secFormPaciente" class="form-section hidden">
+            <button type="button" id="btnVolverPaciente">Volver</button>
+            <h2>Inicio de Sesión - Paciente</h2>
+            
+            <form id="formLoginPaciente">
+                <div>
+                    <label for="nombrePaciente">Nombre completo:</label>
+                    <input type="text" id="nombrePaciente" name="nombrePaciente" placeholder="Ej: Remedios García" required>
+                </div>
+
+                <div>
+                    <label for="dniPaciente">DNI / NIE:</label>
+                    <input type="text" id="dniPaciente" name="dniPaciente" placeholder="12345678X" required pattern="[0-9]{8}[A-Za-z]">
+                </div>
+
+                <div>
+                    <label for="passwordPaciente">Contraseña:</label>
+                    <input type="password" id="passwordPaciente" name="passwordPaciente" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit">Acceder como Paciente</button>
+            </form>
+        </section>
+
+        <!-- Formulario de Inicio de Sesión del médico(oculto hasta que se pulsa) -->
+        <section id="secFormMedico" class="form-section hidden">
+            <button type="button" id="btnVolverMedico">Volver</button>
+            <h2>Inicio de Sesión - Médico</h2>
+            
+            <form id="formLoginMedico">
+                <div>
+                    <label for="nombreMedico">Nombre completo:</label>
+                    <input type="text" id="nombreMedico" name="nombreMedico" placeholder="Ej: Ubaldo Martínez" required>
+                </div>
+
+                <div>
+                    <label for="passwordMedico">Contraseña:</label>
+                    <input type="password" id="passwordMedico" name="passwordMedico" required>
+                </div>
+
+                <button type="submit">Acceder como Médico</button>
+            </form>
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -5,3 +5,7 @@ div{
 header{
     border: 4px solid green;
 }
+
+.hidden {
+    display: none !important;
+}

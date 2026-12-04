@@ -46,6 +46,32 @@
 
             </div>
 
+            <div id="derivarEspecialista">
+
+                <div id="citasFuturas">
+                    <h3>Citas futurass del paciente</h3>
+                    <div id="cita">
+                        <label>ID: </label> <br>
+                        <label>Doctor: </label> <br>
+                        <label>Fecha: </label> <br>
+                    </div>
+                </div>
+
+                <h3>Derivar Cita</h3>
+                    <select name="medicos" id="selectMedicos">
+                        <option value="cabecera">Médico de Cabecera</option>
+                        <option value="familia">Médico de Familia</option>
+                    </select> <br> <br>
+
+                    <label for="fechaCita">Fecha de la cita:</label> <br>
+                    <input type="date" id="fechaCita" name="fechaCita" required> <br> <br>
+
+                    <label for="sintomas">Síntomas:</label> <br>
+                    <textarea id="areaSintomas"></textarea> <br> <br>
+
+                    <button>Registrar Cita</button>
+            </div>
+
         </div>
     </div>
 
