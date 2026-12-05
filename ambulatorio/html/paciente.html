@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VistaPaciente</title>
     <link rel="stylesheet" href="../style/style.css">
+    <script src="../js/paciente.js" defer></script>
 </head>
 <body>
 
@@ -39,13 +40,17 @@
     <div id="contenedorConsultasPasadas">
         <h3>Consultas Anteriores</h3>
         <div id="consultaAnterior">
+            <label>Id: 1</label>
+            <label>Fecha: 30/10/26</label>
+        </div>
+        <div id="infoConsultaAnterior">
 
         </div>
     </div> <br>
 
 
-    <button>PEDIR CITA</button>
-    <div id="contenedorPedirCita">
+    <button type="button" id="btnMostrarPedirCita">PEDIR CITA</button>
+    <div id="contenedorPedirCita" hidden>
         <h3>Pedir Cita</h3>
         <select name="medicos" id="selectMedicos">
             <option value="cabecera">Médico de Cabecera</option>
@@ -58,7 +63,7 @@
         <label for="sintomas">Síntomas:</label> <br>
         <textarea id="areaSintomas"></textarea> <br> <br>
 
-        <button>Confirmar Cita</button>
+        <button type="submit" id="btnConfirmarCita">Confirmar Cita</button>
     </div>
 
 
