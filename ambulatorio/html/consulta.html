@@ -3,77 +3,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VistaConsulta</title>
+    <title>Consulta Médica</title>
     <link rel="stylesheet" href="../style/style.css">
+    <script src="../js/consulta.js" defer></script>
 </head>
 <body>
-    
-    <div id="contenedorNoEditable">
-        <div id="datosNoEditables">
-            <label>Médico</label> <br>
-            <label>Paciente</label> <br>
-            <label>Fecha</label>
-        </div> <br> <br>
 
-        <div id="contenedorEditable">
-            <label>Sintomatología:</label> <br>
-            <textarea name="sintomas" id="sintomas"></textarea> <br> <br>
+    <button type="button" id="btnVolver">← Volver a la Agenda</button>
+    <br><br>
 
-            <label>Diagnóstico:</label> <br>
-            <textarea name="diagnostico" id="diagnostico"></textarea> <br> <br>
+    <header>
+        <h2>Atención de Consulta Médica</h2>
+        <!-- Información no editable de la consulta -->
+        <h3 id="nombreMedico">Médico: Cargando...</h3>
+        <h3 id="nombrePaciente">Paciente: Cargando...</h3>
+        <h4 id="idPaciente">ID Paciente: -</h4>
+        <p><strong>Fecha de la consulta:</strong> <span id="fechaCita">-</span></p>
+    </header> <br>
 
-            <h3>Medicación:</h3>
-            <select name="medicacion" id="medicacion">
-                <option value="">med1</option>
-                <option value="">med2</option>
-                <option value="">med3</option>
-            </select> <br> <br>
+    <!-- Formulario Principal de Registro de Consulta -->
+    <form id="formConsulta">
+        <h3>Registro y Edición de Consulta</h3>
+        
+        <!-- Sintomatología editable por el médico -->
+        <label for="areaSintomas"><strong>Sintomatología:</strong></label><br>
+        <textarea id="areaSintomas" rows="4" cols="50" placeholder="Sintomatología indicada por el paciente o completada por el médico..."></textarea><br><br>
 
-            <label>Cantidad:</label> <br>
-            <input type="text"> <br> <br>
+        <!-- Diagnóstico final del médico -->
+        <label for="diagnostico"><strong>Diagnóstico:</strong></label><br>
+        <textarea id="diagnostico" rows="4" cols="50" required placeholder="Escriba la decisión final / diagnóstico..."></textarea><br><br>
 
-            <label>Frecuencia:</label> <br>
-            <input type="text"> <br><br>
+        <!-- Sección Medicación -->
+        <fieldset>
+            <legend><strong>Medicación y Posología</strong></legend>
+            
+            <label for="selectMedicamento">Seleccionar Medicamento:</label><br>
+            <select id="selectMedicamento">
+                <option value="">-- Seleccione un medicamento --</option>
+            </select><br><br>
 
-            <label>Tomarlo durante:</label> <br>
-            <input type="text"> <br>
-            <input type="checkbox" name="cronico" value="Medicación Crónica" id="cronico">
-            <label for="cronico">Medicación Crónica:</label> <br> <br>
+            <label for="medCantidad">Cantidad (ej: media pastilla, 1 sobre):</label><br>
+            <input type="text" id="medCantidad" maxlength="99" placeholder="Cantidad que debe tomar"><br><br>
 
-            <button>Añadir Medicación</button>
+            <label for="medFrecuencia">Frecuencia (ej: cada 8h, en las comidas):</label><br>
+            <input type="text" id="medFrecuencia" maxlength="99" placeholder="Frecuencia de toma"><br><br>
 
-            <div id="contenedorMedicacionAnadida">
+            <label for="medDias">Número de días:</label><br>
+            <input type="number" id="medDias" min="1" placeholder="Días de tratamiento">
+            
+            <label style="margin-left: 10px;">
+                <input type="checkbox" id="medCronica"> Tratamiento Crónico (365 días)
+            </label><br><br>
 
-            </div>
+            <button type="button" id="btnAgregarReceta">Añadir medicación</button>
+        </fieldset><br>
 
-            <div id="derivarEspecialista">
+        <!-- Listado provisional de medicación visible en la página -->
+        <div>
+            <h4>Recetas añadidas a la consulta:</h4>
+            <ul id="ulRecetas">
+                <li><em>No hay medicamentos añadidos aún.</em></li>
+            </ul>
+        </div><br>
 
-                <div id="citasFuturas">
-                    <h3>Citas futurass del paciente</h3>
-                    <div id="cita">
-                        <label>ID: </label> <br>
-                        <label>Doctor: </label> <br>
-                        <label>Fecha: </label> <br>
-                    </div>
-                </div>
+        <!-- Documentos PDF -->
+        <fieldset>
+            <legend><strong>Documentos e Información Extra (PDF)</strong></legend>
+            <label for="ficheroPdf">Adjuntar fichero PDF para el paciente:</label><br>
+            <input type="file" id="ficheroPdf" accept=".pdf"><br>
+        </fieldset><br>
 
-                <h3>Derivar Cita</h3>
-                    <select name="medicos" id="selectMedicos">
-                        <option value="cabecera">Médico de Cabecera</option>
-                        <option value="familia">Médico de Familia</option>
-                    </select> <br> <br>
+        <!-- Sección Derivar a Especialista -->
+        <fieldset>
+            <legend><strong>Derivar a Especialista</strong></legend>
 
-                    <label for="fechaCita">Fecha de la cita:</label> <br>
-                    <input type="date" id="fechaCita" name="fechaCita" required> <br> <br>
+            <label for="selectEspecialista">Seleccionar Médico / Especialista:</label><br>
+            <select id="selectEspecialista">
+                <option value="">-- Ninguna derivación --</option>
+            </select><br><br>
 
-                    <label for="sintomas">Síntomas:</label> <br>
-                    <textarea id="areaSintomas"></textarea> <br> <br>
+            <label for="fechaDerivacion">Fecha de la cita de derivación:</label><br>
+            <input type="date" id="fechaDerivacion"><br><br>
 
-                    <button>Registrar Cita</button>
-            </div>
+            <label for="sintomasDerivacion">Motivo de la derivación:</label><br>
+            <textarea id="sintomasDerivacion" rows="2" cols="40" placeholder="Motivo de la consulta con el especialista..."></textarea><br>
+        </fieldset><br>
 
-        </div>
-    </div>
+        <button type="submit" id="btnRegistrarConsulta">Registrar Consulta</button>
+    </form>
 
 </body>
 </html>

@@ -9,52 +9,38 @@
 </head>
 <body>
 
-
     <header>
-        <h3 id="nombre">Nombre y apellidos</h3>
-        <h4 id="dni">DNI</h4>
-        <h5 id="grupoSangre">Grupo sanguineo</h5>
+        <h3 id="nombre">Cargando nombre...</h3>
+        <h4 id="dni">Cargando DNI...</h4>
+        <h5 id="grupoSangre">Cargando datos...</h5>
     </header> <br>
 
-
+    <!-- Contenedor para Próximas Citas -->
     <div id="contenedorCitas">
         <h3>Próximas Citas</h3>
-        <div id="cita">
-            <label>ID: </label> <br>
-            <label>Doctor: </label> <br>
-            <label>Fecha: </label> <br>
-        </div>
-        
     </div> <br>
 
+    <!-- Contenedor para Medicación Actual -->
     <div id="contenedorMedicacion">
         <h3>Medicación Actual</h3>
-        <div id="medicamento">
-            <label>Medicamento: </label> <br>
-            <label>Posología: </label> <br>
-            <label>Fecha limite de toma: </label> <br>
-        </div>
     </div> <br>
 
-
+    <!-- Contenedor para Historial de Consultas Anteriores -->
     <div id="contenedorConsultasPasadas">
         <h3>Consultas Anteriores</h3>
-        <div id="consultaAnterior">
-            <label>Id: 1</label>
-            <label>Fecha: 30/10/26</label>
-        </div>
-        <div id="infoConsultaAnterior">
-
-        </div>
     </div> <br>
 
+    <!-- Contenedor del Detalle de la Consulta (Ubicado fuera para evitar que sea sobrescrito) -->
+    <div id="infoConsultaAnterior">
+        <!-- Se rellenará dinámicamente al pulsar en una consulta pasada -->
+    </div> <br>
 
     <button type="button" id="btnMostrarPedirCita">PEDIR CITA</button>
+    
     <div id="contenedorPedirCita" hidden>
         <h3>Pedir Cita</h3>
         <select name="medicos" id="selectMedicos">
-            <option value="cabecera">Médico de Cabecera</option>
-            <option value="familia">Médico de Familia</option>
+            <!-- Se rellenará dinámicamente con los médicos que tratan al paciente -->
         </select> <br> <br>
 
         <label for="fechaCita">Fecha de la cita:</label> <br>
@@ -65,11 +51,6 @@
 
         <button type="submit" id="btnConfirmarCita">Confirmar Cita</button>
     </div>
-
-
-    
-
-
 
 </body>
 </html>

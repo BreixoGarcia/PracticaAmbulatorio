@@ -1,11 +1,264 @@
-div{
-    border: 2px black solid;
-}
-
-header{
-    border: 4px solid green;
-}
 
 .hidden {
     display: none !important;
+}
+
+
+:root {
+    --primary: #0d9488;          /* Verde azulado sanitario moderno */
+    --primary-hover: #0f766e;    /* Tono oscuro para efectos hover */
+    --secondary: #475569;        /* Slate / Gris neutro profesional */
+    --background: #f8fafc;       /* Fondo general claro y descansado */
+    --surface: #ffffff;          /* Fondo de tarjetas y bloques */
+    --text-main: #1e293b;        /* Color principal de texto (oscuro suave) */
+    --text-muted: #64748b;       /* Texto secundario / etiquetas */
+    --border: #e2e8f0;          /* Color de bordes y separadores */
+    --border-radius: 10px;       /* Redondeo estándar */
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: var(--background);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 2rem 1rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+header {
+    background-color: var(--surface);
+    padding: 1.5rem 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    border-left: 6px solid var(--primary);
+    margin-bottom: 2rem;
+}
+
+header h2 {
+    color: var(--primary-hover);
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+}
+
+header h3 {
+    color: var(--text-main);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+header h4, header h5, header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 0.25rem;
+}
+
+
+section, 
+div[id^="contenedor"], 
+div#secConsulta, 
+div#infoConsultaAnterior {
+    background-color: var(--surface);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+h3 {
+    color: var(--text-main);
+    font-size: 1.15rem;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+h4 {
+    color: var(--primary-hover);
+    margin-bottom: 0.5rem;
+}
+
+
+.cita-item, 
+.medicamento-item, 
+.consulta-item, 
+.consulta-hoy-item {
+    background-color: #fafafa;
+    border: 1px solid var(--border);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.consulta-item {
+    cursor: pointer;
+}
+
+.consulta-item:hover, 
+.cita-item:hover, 
+.medicamento-item:hover, 
+.consulta-hoy-item:hover {
+    background-color: #f0fdfa; /* Tono suave al hacer hover */
+    border-color: var(--primary);
+}
+
+
+form {
+    background-color: var(--surface);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+fieldset {
+    border: 1px solid var(--border);
+    padding: 1.25rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 1.25rem;
+    background-color: #f8fafc;
+}
+
+legend {
+    font-weight: 600;
+    color: var(--primary-hover);
+    padding: 0 0.5rem;
+}
+
+label {
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-main);
+    margin-bottom: 0.3rem;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="file"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    background-color: #ffffff;
+    font-family: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    margin-bottom: 0.5rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+input[type="checkbox"] {
+    width: auto;
+    accent-color: var(--primary);
+    transform: scale(1.1);
+    vertical-align: middle;
+    margin-right: 0.3rem;
+}
+
+button {
+    display: inline-block;
+    background-color: var(--primary);
+    color: #ffffff;
+    padding: 0.65rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+
+#btnVolver {
+    background-color: var(--secondary);
+    margin-bottom: 1rem;
+}
+
+#btnVolver:hover {
+    background-color: #334155;
+}
+
+.btn-eliminar-receta {
+    background-color: #ef4444;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
+}
+
+.btn-eliminar-receta:hover {
+    background-color: #dc2626;
+}
+
+/* Botón grande para pedir cita / confirmar */
+#btnMostrarPedirCita,
+#btnConfirmarCita,
+#btnRegistrarConsulta {
+    width: 100%;
+    padding: 0.85rem;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+}
+
+
+ul#ulRecetas {
+    list-style: none;
+    margin-top: 0.5rem;
+}
+
+ul#ulRecetas li {
+    background-color: #f1f5f9;
+    padding: 0.6rem 0.8rem;
+    border-radius: 6px;
+    border-left: 4px solid var(--primary);
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+blockquote {
+    background-color: #f1f5f9;
+    border-left: 4px solid var(--secondary);
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    font-style: italic;
+    color: var(--text-main);
+    margin-top: 0.5rem;
 }
