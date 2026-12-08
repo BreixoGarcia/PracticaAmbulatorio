@@ -33,6 +33,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const inputPassM = document.getElementById("passwordMedico");
     const spanPassM = document.getElementById("errorPasswordMedico");
 
+    /**
+     * Muestra el formulario según el perfil pulsado
+     */
     function mostrarFormulario(perfil) {
         selectorPerfil.classList.add("hidden");
         if (perfil === "paciente") {
@@ -43,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /**
-     * Oculta ambos formularios de inicio de sesión y reactiva la vista inicial de tarjetas.
+     * Oculta los formularios de inicio de sesión y reactiva la vista inicial de tarjetas.
      */
     function volverATarjetas() {
         secFormPaciente.classList.add("hidden");
@@ -92,32 +95,77 @@ document.addEventListener("DOMContentLoaded", () => {
         limpiarError(inputPassM, spanPassM),
     );
 
-    // Evento de envío para el formulario del paciente
-    formLoginPaciente.addEventListener("submit", (e) => {
+    // Evento de envío para el formulario del paciente (autenticación con PHP)
+    formLoginPaciente.addEventListener("submit", async (e) => {
         e.preventDefault();
 
-        // Comprobar la validez de todos los campos antes de redirigir
+        // Validar formato en cliente antes de enviar
         const nombreValido = validarNombre(inputNombreP, spanNombreP);
         const dniValido = validarDNI(inputDniP, spanDniP);
         const passValida = validarPassword(inputPassP, spanPassP);
 
         if (nombreValido && dniValido && passValida) {
-            // Redirección a la vista HTML del paciente
-            window.location.href = "html/paciente.html";
+            try {
+                // Enviar datos en JSON al endpoint PHP
+                const respuesta = await fetch("php/PUBLIC/API/login.php", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        identificador: inputDniP.value.trim(),
+                        contrasena: inputPassP.value,
+                        rol: "paciente"
+                    })
+                });
+
+                const resultado = await respuesta.json();
+
+                // Si PHP devuelve ok = true, la sesión fue creada correctamente
+                if (resultado.ok) {
+                    window.location.href = "html/paciente.html";
+                } else {
+                    // Si las credenciales fallan, mostramos el mensaje que viene del backend
+                    mostrarError(inputPassP, spanPassP, resultado.mensaje || "Credenciales incorrectas");
+                }
+            } catch (error) {
+                console.error("Error de conexión:", error);
+                mostrarError(inputPassP, spanPassP, "Error de conexión con el servidor");
+            }
         }
     });
 
-    // Evento de envío para el formulario del médico
-    formLoginMedico.addEventListener("submit", (e) => {
+    // Evento de envío para el formulario del médico (autenticación con PHP)
+    formLoginMedico.addEventListener("submit", async (e) => {
         e.preventDefault();
 
-        // Comprobar la validez de todos los campos antes de redirigir
+        // Validar formato en cliente antes de enviar
         const nombreValido = validarNombre(inputNombreM, spanNombreM);
         const passValida = validarPassword(inputPassM, spanPassM);
 
         if (nombreValido && passValida) {
-            // Redirección a la vista HTML del médico
-            window.location.href = "html/medico.html";
+            try {
+                // Enviar datos en JSON al endpoint PHP
+                const respuesta = await fetch("php/PUBLIC/API/login.php", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        identificador: inputNombreM.value.trim(), // En PHP el identificador del médico es su ID numérico
+                        contrasena: inputPassM.value,
+                        rol: "medico"
+                    })
+                });
+
+                const resultado = await respuesta.json();
+
+                // Si PHP devuelve ok = true, redirigimos
+                if (resultado.ok) {
+                    window.location.href = "html/medico.html";
+                } else {
+                    mostrarError(inputPassM, spanPassM, resultado.mensaje || "Credenciales incorrectas");
+                }
+            } catch (error) {
+                console.error("Error de conexión:", error);
+                mostrarError(inputPassM, spanPassM, "Error de conexión con el servidor");
+            }
         }
     });
 });
@@ -125,19 +173,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /* ---FUNCIONES PARA LAS VALIDACIONES--- */
 
-
+/**
+ * Muestra el texto de error en el span y resalta el input
+ */
 function mostrarError(inputElement, spanElement, mensaje) {
     spanElement.textContent = mensaje;
     inputElement.classList.add("input-invalid");
 }
 
-
+/**
+ * Limpia el texto del span y elimina el resalte del input
+ */
 function limpiarError(inputElement, spanElement) {
     spanElement.textContent = "";
     inputElement.classList.remove("input-invalid");
 }
 
-
+/**
+ * Valida que el nombre no esté vacío
+ */
 function validarNombre(inputElement, spanElement) {
     const valor = inputElement.value.trim();
     if (valor === "") {
@@ -152,7 +206,9 @@ function validarNombre(inputElement, spanElement) {
     return true;
 }
 
-
+/**
+ * Valida el formato del DNI (8 dígitos y 1 letra)
+ */
 function validarDNI(inputElement, spanElement) {
     const valor = inputElement.value.trim();
     const regexDNI = /^[0-9]{8}[A-Za-z]$/;
@@ -173,7 +229,9 @@ function validarDNI(inputElement, spanElement) {
     return true;
 }
 
-
+/**
+ * Valida la longitud mínima de la contraseña
+ */
 function validarPassword(inputElement, spanElement) {
     const valor = inputElement.value;
     if (valor === "") {
